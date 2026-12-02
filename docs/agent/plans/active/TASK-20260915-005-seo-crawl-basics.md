@@ -1,6 +1,6 @@
 ---
 id: TASK-20260915-005-seo-crawl-basics
-status: review
+status: accepted
 risk: low
 owner: human
 orchestrator: opus-5-claude-code
@@ -13,7 +13,7 @@ created: 2026-09-15
 updated: 2026-12-02
 ---
 
-# SEO crawl basics: robots.txt, sitemap.xml, admin noindex
+# SEO crawl basics: sitemap.xml, path canonicals, admin noindex
 
 ## Goal
 
@@ -101,3 +101,4 @@ git diff --stat main...HEAD
   to the container, so deploy needs an image rebuild. Root `robots.txt` needs a
   `Sitemap: https://osmanevski.com/kitaprafi/sitemap.xml` line in the
   `osmanevski.com` repository (not changed here).
+- 2026-12-02: Independent review `docs/agent/reviews/TASK-20260915-005-seo-crawl-basics-opus-r1.md` verdict pass. Status accepted.

@@ -69,7 +69,8 @@ sunucuya kopyalama; canlı kitap, yazar ve kapak verilerini ezme.
 
 ## Canlı ortam
 
-- Site: https://kitaprafi.osmanevski.com
+- Site: https://osmanevski.com/kitaprafi/ (kanonik adres; eski
+  `kitaprafi.osmanevski.com` yalnız 308 ile buraya yönlenir)
 - n8n: https://n8n.osmanevski.com
 - Sunucu uygulaması: PM2 süreci `kitaprafi`, port `3000`
 - Reverse proxy ve HTTPS: Caddy

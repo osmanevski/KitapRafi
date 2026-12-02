@@ -1,33 +1,38 @@
 ---
 id: TASK-20260915-005-seo-crawl-basics
-status: in_progress
+status: review
 risk: low
 owner: human
 orchestrator: opus-5-claude-code
 implementer: opus-5-claude-code
-reviewer: unassigned
+reviewer: opus-reviewer (separate Claude Code session)
 branch: agent/TASK-20260915-005-seo-crawl-basics
 base_ref: main
 blocked_on: none
 created: 2026-09-15
-updated: 2026-09-15
+updated: 2026-12-02
 ---
 
 # SEO crawl basics: robots.txt, sitemap.xml, admin noindex
 
 ## Goal
 
-The live site answers `/robots.txt` and `/sitemap.xml` with 200 instead of 404,
-so the sitemap can be submitted to Google Search Console (property
-`osmanevski.com`, DNS-verified 2026-09-15). The admin panel tells crawlers not
-to index it.
+The site lives under `https://osmanevski.com/kitaprafi/` (moved there
+2026-09-24; `kitaprafi.osmanevski.com` only 308-redirects). The app answers
+`https://osmanevski.com/kitaprafi/sitemap.xml` with 200 so it can be submitted to
+Google Search Console (property `osmanevski.com`). Every canonical URL uses
+`https://osmanevski.com/kitaprafi/...`; the subdomain is never canonical. The
+admin panel tells crawlers not to index it.
 
 ## Non-goals
 
 - No per-book URLs or server-side rendering. The site renders all book content
   client-side from `/api/books`; that is the real indexability gap and needs its
   own card and a human product decision.
-- No changes to `server.js`, `data/`, `uploads/`, or `public/index.html`.
+- No changes to `server.js`, `data/`, `uploads/`, or `public/vt/` (the live
+  terminal catalog already carries `canonical https://osmanevski.com/kitaprafi/`).
+- No `robots.txt` in this app: robots rules are read only at the host root
+  (`osmanevski.com/robots.txt`, owned by the `osmanevski.com` repository).
 - No deployment.
 
 ## Context entry points
@@ -38,8 +43,10 @@ to index it.
 
 ## Allowed change scope
 
-- `public/robots.txt` (new), `public/sitemap.xml` (new).
+- `public/sitemap.xml` (new).
 - `public/admin.html` (one `<meta name="robots">` line in `<head>` only).
+- `public/kitaplar.html`, `public/index.html` (one `<link rel="canonical">` line each).
+- `README.md` (live site address only).
 - The task and handoff artifacts for this task id.
 
 ## Constraints and approval boundaries
@@ -56,8 +63,10 @@ to index it.
 
 ## Acceptance criteria
 
-- [x] Local server serves `/robots.txt` as `text/plain` and `/sitemap.xml` as XML, both 200.
-- [x] `sitemap.xml` is well-formed XML and lists only public, 200-returning URLs.
+- [x] Local server serves `/sitemap.xml` as XML, 200; no app-level `robots.txt`.
+- [x] `sitemap.xml` is well-formed XML and lists only `https://osmanevski.com/kitaprafi/` URLs that return 200 live.
+- [x] No file uses `kitaprafi.osmanevski.com` as a canonical address.
+- [x] Locally served pages differ from live only in the SEO lines.
 - [x] `/admin.html` contains `<meta name="robots" content="noindex, nofollow">`.
 - [x] `npm test` passes.
 - [x] Diff touches only the allowed change scope.
@@ -80,3 +89,15 @@ git diff --stat main...HEAD
   `/sitemap.xml` 200 `application/xml`, `/kitaplar.html` 200, and `/admin.html`
   carried the noindex meta. Changes left uncommitted for the human owner; not
   deployed.
+- 2026-12-02: Rebased onto main `c669984` (clean; the branch never touched
+  page files). Owner asked for `osmanevski.com/kitaprafi` instead of the
+  subdomain. Removed `public/robots.txt` (a robots file under `/kitaprafi/` is
+  never read by crawlers), moved sitemap URLs to `osmanevski.com/kitaprafi/` and
+  `/kitaprafi/klasik/`, added canonicals for the classic (`/kitaprafi/klasik/`)
+  and exhibition (`/kitaprafi/sergi`) pages, fixed the README address. Live
+  routing measured from Caddy: `/kitaprafi/` is the host file
+  `/opt/kitaprafi/public/vt/index.html`; `/kitaprafi/sitemap.xml`,
+  `/kitaprafi/admin.html`, `/kitaprafi/klasik/`, `/kitaprafi/sergi` are proxied
+  to the container, so deploy needs an image rebuild. Root `robots.txt` needs a
+  `Sitemap: https://osmanevski.com/kitaprafi/sitemap.xml` line in the
+  `osmanevski.com` repository (not changed here).

@@ -1,6 +1,6 @@
 ---
 id: TASK-20260915-005-seo-crawl-basics
-status: accepted
+status: completed
 risk: low
 owner: human
 orchestrator: opus-5-claude-code
@@ -102,3 +102,12 @@ git diff --stat main...HEAD
   `Sitemap: https://osmanevski.com/kitaprafi/sitemap.xml` line in the
   `osmanevski.com` repository (not changed here).
 - 2026-12-02: Independent review `docs/agent/reviews/TASK-20260915-005-seo-crawl-basics-opus-r1.md` verdict pass. Status accepted.
+- 2026-12-02: Integrated ff-only into main `7cacdd8` and pushed. Deployed on the
+  owner's conditional authorization (same view, gates pass, rollback ready):
+  server `/opt/kitaprafi` ff from `d7b4df8` to `7cacdd8`, `docker compose build`
+  + `up -d`; previous image tagged `kitaprafi:onceki-20261202-seo`
+  (`98da038454f5`). After deploy: `/kitaprafi/sitemap.xml` 200
+  `application/xml`; klasik, sergi and admin equal the locally verified output;
+  the terminal page DOM and a headless screenshot are byte-identical to the
+  pre-deploy capture (112 kitap, 105 okundu, 1 okunuyor, 2.533 sayfa, veri
+  02.12.2026, Klasik katalog link). Subdomain 308 redirect still works.

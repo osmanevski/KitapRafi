@@ -55,3 +55,10 @@ terminal catalog (`public/vt/`) is untouched.
 ## Next action
 
 - Reviewer: independent review of scope, URLs and deploy risk.
+
+## Deployment (2026-12-02)
+
+- Rollback: `cd /opt/kitaprafi && git reset --hard d7b4df8` is not needed for
+  the container; run `docker tag kitaprafi:onceki-20261202-seo kitaprafi:latest
+  && docker compose up -d --no-build`.
+- Post-deploy checks passed; see the task card's last progress entry.

@@ -95,6 +95,9 @@ Terminal ve klasik katalogların okuduğu `books.json`, Notion aynasındaki `Kit
 tablosundan `katalog-pipeline/build.py` ile üretilir. Yayın yılları aynada olmadığı için
 `katalog-pipeline/yayin-yillari.json` içinde ayrı tutulur; yeniden üretim bu yılları
 silmez.
+Haritada kaydı olmayan kitapların yılı için `python3 katalog-pipeline/enrich-years.py`
+Open Library'den öneri listeler (dosyaya yazmaz); `--write` önerileri haritaya ekler,
+ardından `build.py` yeniden çalıştırılır.
 
 Canlıda sunucudaki `kitap-katalogu.timer` 30 dakikada bir `kitap-katalogu.service`
 birimini çalıştırır; dosya konteynerin dışında ayrı bir katalog dizinine yazılır ve Caddy
